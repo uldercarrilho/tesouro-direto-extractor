@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to Tesouro Direto Extractor</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            line-height: 1.6;
+            color: #333;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 20px;
+            background: linear-gradient(135deg, #1a73e8, #34a853);
+            color: white;
+            border-radius: 12px;
+        }
+        
+        .header h1 {
+            margin: 0;
+            font-size: 2.5em;
+            font-weight: 300;
+        }
+        
+        .header p {
+            margin: 10px 0 0 0;
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+        
+        .step {
+            background: #f8f9fa;
+            border-left: 4px solid #1a73e8;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .step h3 {
+            margin: 0 0 10px 0;
+            color: #1a73e8;
+            font-size: 1.3em;
+        }
+        
+        .step-number {
+            display: inline-block;
+            background: #1a73e8;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 30px;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        
+        .code-block {
+            background: #f1f3f4;
+            border: 1px solid #e0e0e0;
+            border-radius: 6px;
+            padding: 15px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+            overflow-x: auto;
+            margin: 10px 0;
+        }
+        
+        .highlight {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-radius: 6px;
+            padding: 15px;
+            margin: 15px 0;
+        }
+        
+        .highlight h4 {
+            margin: 0 0 10px 0;
+            color: #856404;
+        }
+        
+        .button {
+            display: inline-block;
+            background: #1a73e8;
+            color: white;
+            padding: 12px 24px;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 500;
+            margin: 10px 5px;
+            transition: background-color 0.2s;
+        }
+        
+        .button:hover {
+            background: #1557b0;
+        }
+        
+        .button.secondary {
+            background: #34a853;
+        }
+        
+        .button.secondary:hover {
+            background: #2d8e47;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            border-top: 1px solid #e0e0e0;
+            color: #666;
+        }
+        
+        .icon {
+            font-size: 1.2em;
+            margin-right: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>📊 Tesouro Direto Extractor</h1>
+        <p>Welcome! Let's get you set up to extract bond data automatically from Status Invest.</p>
+    </div>
+    
+    <div class="step">
+        <h3><span class="step-number">1</span>Google Apps Script Setup</h3>
+        <p>First, you need to set up a Google Apps Script that will receive the extracted data and make it available in your Google Sheets.</p>
+        
+        <div class="highlight">
+            <h4>📝 What you need to do:</h4>
+            <ol>
+                <li>Go to <a href="https://script.google.com" target="_blank">script.google.com</a></li>
+                <li>Create a new project</li>
+                <li>Copy the code from the <code>tesouro-direto-apps-script.gs</code> file</li>
+                <li>Deploy it as a web app (set access to "Anyone")</li>
+                <li>Copy the web app URL</li>
+            </ol>
+        </div>
+    </div>
+    
+    <div class="step">
+        <h3><span class="step-number">2</span>Configure the Extension</h3>
+        <p>Once you have your Google Apps Script web app URL, configure the extension:</p>
+        
+        <ol>
+            <li>Click the extension icon in your browser toolbar</li>
+            <li>Paste your Google Apps Script web app URL in the configuration field</li>
+            <li>Click "Save"</li>
+        </ol>
+    </div>
+    
+    <div class="step">
+        <h3><span class="step-number">3</span>Extract Data</h3>
+        <p>Now you're ready to extract data:</p>
+        
+        <ol>
+            <li>Navigate to the Status Invest Tesouro Direto page (e.g., <a href="https://statusinvest.com.br/#tesouro-section" target="_blank">statusinvest.com.br/#tesouro-section</a>)</li>
+            <li>Click the extension icon</li>
+            <li>Click "Extract Tesouro Direto Data"</li>
+            <li>Wait for confirmation that data was sent to Google Sheets</li>
+        </ol>
+    </div>
+    
+    <div class="step">
+        <h3><span class="step-number">4</span>Use Data in Google Sheets</h3>
+        <p>Once data is extracted, you can use these functions in your Google Sheets:</p>
+        
+        <div class="code-block">
+            =TESOURO_PRECO("Tesouro Prefixado 2026")<br>
+            =TESOURO_PRECO_COMPLETO("Tesouro Prefixado 2026")<br>
+            =TESOURO_TITULOS()<br>
+            =TESOURO_STATUS()
+        </div>
+    </div>
+    
+    <div class="highlight">
+        <h4>🔧 Need Help?</h4>
+        <p>If you encounter any issues:</p>
+        <ul>
+            <li>Make sure you're on the Status Invest Tesouro Direto page</li>
+            <li>Verify your Google Apps Script web app URL is correct</li>
+            <li>Check the browser console for error messages</li>
+            <li>Ensure your Google Apps Script is deployed as a web app</li>
+        </ul>
+    </div>
+    
+    <div style="text-align: center; margin: 30px 0;">
+        <a href="https://script.google.com" target="_blank" class="button">
+            <span class="icon">📝</span>Create Google Apps Script
+        </a>
+        <a href="https://statusinvest.com.br/#tesouro-section" target="_blank" class="button secondary">
+            <span class="icon">📊</span>Go to Status Invest Tesouro Direto
+        </a>
+    </div>
+    
+    <div class="footer">
+        <p><strong>Tesouro Direto Extractor v1.3</strong></p>
+        <p>This extension extracts bond data from Status Invest Tesouro Direto pages and sends it to Google Sheets via Google Apps Script.</p>
+    </div>
+    
+    <script>
+        // Add some interactivity
+        document.addEventListener('DOMContentLoaded', function() {
+            // Highlight current step based on user progress
+            const steps = document.querySelectorAll('.step');
+            steps.forEach((step, index) => {
+                step.addEventListener('click', function() {
+                    steps.forEach(s => s.style.opacity = '0.7');
+                    this.style.opacity = '1';
+                    this.style.transform = 'scale(1.02)';
+                    
+                    setTimeout(() => {
+                        steps.forEach(s => {
+                            s.style.opacity = '1';
+                            s.style.transform = 'scale(1)';
+                        });
+                    }, 2000);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
