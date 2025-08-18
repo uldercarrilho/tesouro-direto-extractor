@@ -1,0 +1,40 @@
+{
+  "manifest_version": 3,
+  "name": "Tesouro Direto Extractor",
+  "version": "1.3",
+  "description": "Extract Tesouro Direto bond data from Status Invest and send to Google Sheets",
+  
+  "permissions": [
+    "activeTab",
+    "storage"
+  ],
+  
+  "host_permissions": [
+    "https://statusinvest.com.br/*",
+    "https://script.google.com/*"
+  ],
+  
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Tesouro Direto Extractor"
+  },
+  
+  "content_scripts": [
+    {
+      "matches": [
+        "https://statusinvest.com.br/*"
+      ],
+      "js": ["content.js"]
+    }
+  ],
+  
+  "background": {
+    "service_worker": "background.js"
+  },
+  
+  "icons": {
+    "16": "icon16.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  }
+}
