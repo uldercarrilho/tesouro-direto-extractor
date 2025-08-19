@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Tesouro Direto Extractor",
-  "version": "1.3",
+  "version": "1.0",
   "description": "Extract Tesouro Direto bond data from Status Invest and send to Google Sheets",
   
   "permissions": [

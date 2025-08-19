@@ -39,21 +39,21 @@ class TesouroDiretoExtractor {
         try {
             const webAppUrl = this.webAppUrlInput.value.trim();
             if (!webAppUrl) {
-                this.showError('Please enter a valid Google Apps Script Web App URL');
+                this.showError('Por favor, insira uma URL válida do Google Apps Script Web App');
                 return;
             }
             
             await chrome.storage.sync.set({ webAppUrl });
-            this.showSuccess('Configuration saved successfully!');
+            this.showSuccess('Configuração salva com sucesso!');
             
             // Hide success message after 2 seconds
             setTimeout(() => {
-                this.showStatus('Ready to extract data');
+                this.showStatus('Pronto para extrair dados');
             }, 2000);
             
         } catch (error) {
             console.error('Error saving configuration:', error);
-            this.showError('Failed to save configuration');
+            this.showError('Falha ao salvar configuração');
         }
     }
     
@@ -63,14 +63,14 @@ class TesouroDiretoExtractor {
             
             if (tab.url && this.isTesouroDiretoPage(tab.url)) {
                 this.extractBtn.disabled = false;
-                this.showStatus('Ready to extract data from Status Invest');
+                this.showStatus('Pronto para extrair dados do Status Invest');
             } else {
                 this.extractBtn.disabled = true;
-                this.showStatus('Please navigate to a Status Invest Tesouro Direto page first');
+                this.showStatus('Por favor, navegue até uma página de Tesouro Direto do Status Invest primeiro');
             }
         } catch (error) {
             console.error('Error checking current tab:', error);
-            this.showError('Unable to check current page');
+            this.showError('Não foi possível verificar a página atual');
         }
     }
     
@@ -91,7 +91,7 @@ class TesouroDiretoExtractor {
             window.close();
         } catch (error) {
             console.error('Error navigating to Tesouro Direto:', error);
-            this.showError('Failed to navigate to Tesouro Direto page');
+            this.showError('Falha ao navegar para a página de Tesouro Direto');
         }
     }
     
@@ -100,18 +100,18 @@ class TesouroDiretoExtractor {
             // Check if web app URL is configured
             const webAppUrl = this.webAppUrlInput.value.trim();
             if (!webAppUrl) {
-                this.showError('Please configure the Google Apps Script Web App URL first');
+                this.showError('Por favor, configure a URL do Google Apps Script Web App primeiro');
                 return;
             }
             
-            this.showLoading('Extracting data from Status Invest...');
+            this.showLoading('Extraindo dados do Status Invest...');
             this.extractBtn.disabled = true;
             
             // Get current active tab
             const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
             
             if (!tab.url || !this.isTesouroDiretoPage(tab.url)) {
-                this.showError('Please navigate to a Status Invest Tesouro Direto page first. Use the navigation button above.');
+                this.showError('Por favor, navegue até uma página de Tesouro Direto do Status Invest primeiro. Use o botão de navegação acima.');
                 return;
             }
             
@@ -119,23 +119,23 @@ class TesouroDiretoExtractor {
             const response = await chrome.tabs.sendMessage(tab.id, { action: 'extractData' });
             
             if (response.success && response.data) {
-                this.showLoading('Sending data to Google Sheets...');
+                this.showLoading('Enviando dados para o Google Sheets...');
                 
                 // Send data to Google Apps Script
                 const result = await this.sendToGoogleAppsScript(webAppUrl, response.data);
                 
                 if (result.success) {
-                    this.showSuccess(`Data extracted and sent successfully! Found ${response.data.bonds.length} bonds from Status Invest.`);
+                    this.showSuccess(`Dados extraídos e enviados com sucesso! Encontrados ${response.data.bonds.length} títulos do Status Invest.`);
                 } else {
-                    throw new Error(result.error || 'Failed to send data to Google Sheets');
+                    throw new Error(result.error || 'Falha ao enviar dados para o Google Sheets');
                 }
             } else {
-                throw new Error(response.error || 'Failed to extract data from page');
+                throw new Error(response.error || 'Falha ao extrair dados da página');
             }
             
         } catch (error) {
             console.error('Error during data extraction:', error);
-            this.showError(error.message || 'Data extraction failed');
+            this.showError(error.message || 'Falha na extração de dados');
         } finally {
             this.extractBtn.disabled = false;
         }
@@ -162,7 +162,7 @@ class TesouroDiretoExtractor {
             console.error('Error sending to Google Apps Script:', error);
             return { 
                 success: false, 
-                error: error.message || 'Failed to communicate with Google Apps Script' 
+                error: error.message || 'Falha na comunicação com o Google Apps Script' 
             };
         }
     }

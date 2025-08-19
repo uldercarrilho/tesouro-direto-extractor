@@ -3,9 +3,6 @@
  * 
  * This script parses tesouro direto data and provides functions
  * for Google Sheets to look up bond prices by title.
- * 
- * UPDATED: Now uses Properties Service for persistent storage and
- * receives data from Chrome Extension via HTTP POST
  */
 
 // Cache duration constant
@@ -250,6 +247,8 @@ function TESOURO_PRECO(titulo) {
   }
 }
 
+
+
 /**
  * Get all available bond titles
  * Useful for creating dropdown lists in Google Sheets
@@ -271,35 +270,7 @@ function TESOURO_TITULOS() {
   }
 }
 
-/**
- * Get bond price with currency symbol
- * @param {string} titulo - The bond title to look up
- * @return {string} The price with currency symbol, or #N/A if not found
- */
-function TESOURO_PRECO_COMPLETO(titulo) {
-  try {
-    const bondDataCache = getCachedBondData();
-    
-    if (!bondDataCache || bondDataCache.length === 0) {
-      throw new Error('No bond data available');
-    }
-    
-    // Find the bond by title
-    const bond = bondDataCache.find(item => 
-      item.titulo.toLowerCase().includes(titulo.toLowerCase())
-    );
-    
-    if (!bond) {
-      throw new Error(`Bond with title "${titulo}" not found`);
-    }
-    
-    return bond.preco;
-    
-  } catch (error) {
-    console.error('Error in TESOURO_PRECO_COMPLETO:', error);
-    throw new Error('#N/A');
-  }
-}
+
 
 /**
  * Get cache status information
