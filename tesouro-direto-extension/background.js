@@ -55,7 +55,7 @@ class TesouroDiretoBackground {
                     data: {
                         url: tab.url,
                         title: tab.title,
-                        isTesouroDireto: tab.url && tab.url.includes('investidor10.com.br/tesouro-direto')
+                        isTesouroDireto: tab.url && tab.url.includes('statusinvest.com.br/tesouro')
                     }
                 });
             } else {

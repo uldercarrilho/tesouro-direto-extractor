@@ -15,12 +15,12 @@ class TesouroDiretoContentScript {
             }
         });
         
-        console.log('Tesouro Direto Content Script loaded for Status Invest');
+        console.log('Tesouro Direto Content Script carregado para Status Invest');
     }
     
     async handleExtractData(request, sender, sendResponse) {
         try {
-            console.log('Extracting Tesouro Direto data from Status Invest...');
+            console.log('Extraindo dados do Tesouro Direto do Status Invest...');
             
             // Wait for page to be fully loaded
             if (document.readyState !== 'complete') {
@@ -33,7 +33,7 @@ class TesouroDiretoContentScript {
             if (bondData.length === 0) {
                 sendResponse({
                     success: false,
-                    error: 'No bond data found on this page. Please ensure you are on a Status Invest Tesouro Direto page with bond data.'
+                    error: 'Nenhum dado de título encontrado nesta página. Por favor, certifique-se de estar em uma página de Tesouro Direto do Status Invest com dados de títulos.'
                 });
                 return;
             }
@@ -47,7 +47,7 @@ class TesouroDiretoContentScript {
                 source: 'Status Invest'
             };
             
-            console.log(`Successfully extracted ${bondData.length} bonds:`, formattedData);
+            console.log(`Extraídos com sucesso ${bondData.length} títulos:`, formattedData);
             
             sendResponse({
                 success: true,
@@ -55,10 +55,10 @@ class TesouroDiretoContentScript {
             });
             
         } catch (error) {
-            console.error('Error extracting data:', error);
+            console.error('Erro ao extrair dados:', error);
             sendResponse({
                 success: false,
-                error: error.message || 'Failed to extract data from page'
+                error: error.message || 'Falha ao extrair dados da página'
             });
         }
     }
@@ -78,24 +78,24 @@ class TesouroDiretoContentScript {
         const bondData = [];
         
         try {
-            console.log('Extracting data from Status Invest website...');
+            console.log('Extraindo dados do site Status Invest...');
             
             // Look for bond containers with class "list tesouro"
             const bondContainers = document.querySelectorAll('.list.tesouro');
             
             if (bondContainers.length === 0) {
-                console.warn('No bond containers with class "list tesouro" found');
+                console.warn('Nenhum container de título com classe "list tesouro" encontrado');
                 return bondData;
             }
             
-            console.log(`Found ${bondContainers.length} bond containers, processing...`);
+            console.log(`Encontrados ${bondContainers.length} containers de títulos, processando...`);
             
             bondContainers.forEach((container, index) => {
                 try {
                     // Extract the title from h4 element
                     const titleElement = container.querySelector('h4[title="Nome do título"]');
                     if (!titleElement) {
-                        console.warn(`No title element found in container ${index}`);
+                        console.warn(`Elemento de título não encontrado no container ${index}`);
                         return;
                     }
                     
@@ -106,7 +106,7 @@ class TesouroDiretoContentScript {
                     // Extract the price from the span with title="Valor de venda do título"
                     const priceElement = container.querySelector('span[title="Valor de venda do título"]');
                     if (!priceElement) {
-                        console.warn(`No price element found in container ${index}`);
+                        console.warn(`Elemento de preço não encontrado no container ${index}`);
                         return;
                     }
                     
@@ -122,19 +122,19 @@ class TesouroDiretoContentScript {
                             preco: price
                         });
                         
-                        console.log(`Found bond: ${title} = ${price}`);
+                        console.log(`Título encontrado: ${title} = ${price}`);
                     }
                     
                 } catch (containerError) {
-                    console.warn(`Error processing container ${index}:`, containerError);
+                    console.warn(`Erro ao processar container ${index}:`, containerError);
                 }
             });
             
-            console.log(`Successfully processed ${bondContainers.length} containers, found ${bondData.length} bonds`);
+            console.log(`Processados com sucesso ${bondContainers.length} containers, encontrados ${bondData.length} títulos`);
             
         } catch (error) {
-            console.error('Error during Status Invest data extraction:', error);
-            throw new Error(`Status Invest data extraction failed: ${error.message}`);
+            console.error('Erro durante a extração de dados do Status Invest:', error);
+            throw new Error(`Falha na extração de dados do Status Invest: ${error.message}`);
         }
         
         return bondData;
@@ -145,7 +145,7 @@ class TesouroDiretoContentScript {
         const bondData = [];
         
         try {
-            console.log('Trying alternative Status Invest extraction method...');
+            console.log('Tentando método alternativo de extração do Status Invest...');
             
             // Look for any div that contains bond information
             const possibleBondElements = document.querySelectorAll('div[class*="w-100"], div[class*="list"]');
@@ -165,16 +165,16 @@ class TesouroDiretoContentScript {
                                 titulo: title,
                                 preco: price
                             });
-                            console.log(`Found bond (alt method): ${title} = ${price}`);
+                            console.log(`Título encontrado (método alt): ${title} = ${price}`);
                         }
                     }
                 } catch (elementError) {
-                    console.warn(`Error processing element ${index}:`, elementError);
+                    console.warn(`Erro ao processar elemento ${index}:`, elementError);
                 }
             });
             
         } catch (error) {
-            console.error('Error during alternative Status Invest data extraction:', error);
+            console.error('Erro durante método alternativo de extração do Status Invest:', error);
         }
         
         return bondData;
